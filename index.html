@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link rel="stylesheet" href="style.css">
+
+  <title>Frontend Mentor | FAQ accordion</title>
+
+  <style>
+    .attribution {
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .attribution a {
+      color: hsl(228, 45%, 44%);
+    }
+  </style>
+</head>
+
+<body>
+
+  <main>
+    <header>
+      <h1>FAQs</h1>
+    </header>
+
+    <div class="accordion">
+      <label for="toAcc1">
+        <h2 class="accordion-question">What is Frontend Mentor, and how will it help me?</h2>
+        <img class="plus-icon" src="assets/images/icon-plus.svg" alt="abrir" data-plus="assets/images/icon-plus.svg"
+          data-minus="assets/images/icon-minus.svg" />
+      </label>
+      <input type="checkbox" name="toAcc1" id="toAcc1" class="toAcc">
+      <p class="accordion-answer">
+        Frontend Mentor offers realistic coding challenges to help developers improve their
+        frontend coding skills with projects in HTML, CSS, and JavaScript. It's suitable for
+        all levels and ideal for portfolio building.
+      </p>
+    </div>
+
+    <div class="accordion">
+      <label for="toAcc2">
+        <h2 class="accordion-question">Is Frontend Mentor free?</h2>
+        <img class="plus-icon" src="assets/images/icon-plus.svg" alt="abrir" data-plus="assets/images/icon-plus.svg"
+          data-minus="assets/images/icon-minus.svg" />
+
+      </label>
+      <input type="checkbox" name="toAcc2" id="toAcc2" class="toAcc">
+      <p class="accordion-answer">
+        Yes, Frontend Mentor offers both free and premium coding challenges, with the free
+        option providing access to a range of projects suitable for all skill levels.
+      </p>
+    </div>
+
+    <div class="accordion">
+      <label for="toAcc3">
+        <h2 class="accordion-question">Can I use Frontend Mentor projects in my portfolio?</h2>
+        <img class="plus-icon" src="assets/images/icon-plus.svg" alt="abrir" data-plus="assets/images/icon-plus.svg"
+          data-minus="assets/images/icon-minus.svg" />
+
+      </label>
+      <input type="checkbox" name="toAcc3" id="toAcc3" class="toAcc">
+      <p class="accordion-answer">
+        Yes, you can use projects completed on Frontend Mentor in your portfolio. It's an excellent
+        way to showcase your skills to potential employers!
+      </p>
+    </div>
+
+    <div class="accordion" id="last-label">
+      <label for="toAcc4">
+        <h2 class="accordion-question">How can I get help if I'm stuck on a challenge?</h2>
+        <img class="plus-icon" src="assets/images/icon-plus.svg" alt="abrir" data-plus="assets/images/icon-plus.svg"
+          data-minus="assets/images/icon-minus.svg" />
+
+      </label>
+      <input type="checkbox" name="toAcc4" id="toAcc4" class="toAcc">
+      <p class="accordion-answer">
+        The best place to get help is inside Frontend Mentor's Discord community. There's a help
+        channel where you can ask questions and seek support from other community members.
+      </p>
+    </div>
+  </main>
+
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>.
+    Coded by <a href="#">Moisés Cristiano Dutra Pastorio</a>.
+  </footer>
+  <script>
+    document.querySelectorAll('.accordion').forEach(acc => {
+      const checkbox = acc.querySelector('.toAcc');
+      const icon = acc.querySelector('.plus-icon');
+
+      if (!checkbox || !icon) return;
+
+      const plus = icon.dataset.plus || icon.getAttribute('src');
+      const minus = icon.dataset.minus || plus.replace('plus.svg', 'minus.jpg');
+
+      const sync = () => {
+        const aberto = checkbox.checked;
+        icon.src = aberto ? minus : plus;
+        icon.alt = aberto ? 'fechar' : 'abrir';
+
+        const label = acc.querySelector('label');
+        if (label) label.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+      };
+
+      checkbox.addEventListener('change', sync);
+
+      sync();
+    });
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,165 @@
+@font-face {
+    font-family: 'WorkSans';
+    src: url('assets/fonts/WorkSans-VariableFont_wght.ttf') format('truetype-variable');
+    font-weight: 100 900;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'WorkSans';
+    src: url('assets/fonts/static/WorkSans-SemiBold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'WorkSans';
+    src: url('assets/fonts/static/WorkSans-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'WorkSans';
+    src: url('assets/fonts/static/WorkSans-Bold.ttf') format('truetype');
+    font-weight: 900;
+    font-style: normal;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* outline: 1px solid black; */
+}
+
+html {
+    font-size: 62.5%;
+    font-family: 'WorkSans', sans-serif;
+}
+
+body {
+    color: hsl(0, 0%, 17%);
+    background-color: hsl(275, 100%, 97%);
+}
+
+body::before{
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 470px;
+  background: url("assets/images/background-pattern-desktop.svg")
+              repeat-x center -80px / 2200px 100%;
+  z-index: -1;
+}
+
+/* .background { */
+    /* position: fixed; */
+/* } */
+
+main {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #fff;
+    padding: 2.5rem;
+    padding-top: 2rem;
+    padding-bottom: 1rem;
+    min-width: 33rem;
+    /* height: 52.5rem; */
+    border-radius: 1rem;
+    box-shadow: 0px 15px 52px -32px hsl(292, 42%, 14%);
+}
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    position: relative;
+}
+
+header::before {
+    content: "";
+    display: block;
+    top: 8%;
+    position: absolute;
+    width: 2.2rem;
+    height: 2.2rem;
+    background: url('assets/images/icon-star.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    flex-shrink: 0;
+}
+
+header svg {
+    display: block;
+    height: 2em;
+    width: 2em;
+}
+
+h1 {
+    margin-left: 1em;
+    margin-bottom: 0.8em;
+    font-size: 3.2rem;
+    font-weight: 900;
+}
+
+.accordion {
+    margin-bottom: 2.2rem;
+    border-bottom: 1px solid hsl(275, 100%, 97%);
+}
+
+label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    cursor: pointer;
+    /* outline: 1px solid black; */
+}
+
+label:hover .accordion-question {
+    color: hsl(292, 43%, 47%);
+}
+
+#last-label {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.accordion-question {
+    font-size: 1.6rem;
+    /* outline: 1px solid black; */
+    /* line-height: 1.2; */
+}
+
+.plus-icon {
+    cursor: pointer;
+}
+
+.accordion-answer {
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: hsl(292, 16%, 49%);
+    margin-bottom: 1.8rem;
+    line-height: 1.5;
+}
+
+#toAcc1, #toAcc2, #toAcc3, #toAcc4 {
+    display: none;
+}
+p {
+    display: none;
+}
+
+.toAcc:checked + p {
+    display: block;
+}
+
+footer {
+    position: absolute;
+    left: 50%;
+    bottom: 1rem;
+    transform: translateX(-50%);
+}
